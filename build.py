@@ -110,7 +110,9 @@ for old,new in (
     if showcase_src.count(old)!=1: raise ValueError('Unexpected showcase source: '+old)
     showcase_src=showcase_src.replace(old,new)
 showcase_file.write_text(showcase_src)
-print('Responsive page count:',responsive_pages)
+from calculator_seo import apply_calculator_seo
+apply_calculator_seo(ROOT,OUT)
+print('Responsive page count:',responsive_pages+1)
 assert 'data-netlify="true"' in (OUT/'contact.html').read_text()
 assert (OUT/'thank-you.html').exists() and (OUT/'_redirects').exists()
 print('Validated site build; new articles:',len(cards))
