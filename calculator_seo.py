@@ -63,6 +63,23 @@ def utility_links(s):
         s=s.replace(marker,marker+'<li><a href="rebate-calculator.html">Solar &amp; battery rebate calculator</a></li><li><a href="solar-savings-calculator.html">Solar savings calculator</a></li>',1)
     return s
 
+def normalize_calculator_nav(s,page):
+    # Use one consistent main-menu calculator entry, including the calculator
+    # pages whose historical header otherwise omitted it.
+    def transform(match):
+        nav=match.group(0)
+        calculator_page=page in {'rebate-calculator','solar-savings-calculator'}
+        if calculator_page:
+            nav=re.sub(r'(<a href="rebates\.html") aria-current="(?:page|location)"',r'\1',nav)
+        marker=' aria-current="page"' if page=='rebate-calculator' else (' aria-current="location"' if page=='solar-savings-calculator' else '')
+        link='<a href="rebate-calculator.html"'+marker+'>Calculators</a>'
+        nav,found=re.subn(r'<a href="rebate-calculator\.html"(?: aria-current="(?:page|location)")?>Calculators?</a>',lambda _:link,nav,count=1)
+        if not found:
+            nav,added=re.subn(r'<a href="rebates\.html"[^>]*>Rebates</a>',lambda m:m.group(0)+link,nav,count=1)
+            if added!=1: raise ValueError('Calculator navigation missing Rebates entry: '+page)
+        return nav
+    return re.sub(r'<nav id="navigation"[^>]*>.*?</nav>',transform,s,count=1,flags=re.S)
+
 def apply_calculator_seo(root:Path,out:Path):
     for f in ('calculator-seo.css','solar-savings-calculator.js'):
         shutil.copyfile(root/f,out/'assets'/f)
@@ -95,6 +112,7 @@ def apply_calculator_seo(root:Path,out:Path):
         s=s.replace('href="rebate-calculator.html">Calculator</a>','href="rebate-calculator.html">Calculators</a>')
         s=s.replace('href="rebate-calculator.html" aria-current="page">Calculator</a>','href="rebate-calculator.html" aria-current="page">Calculators</a>')
         n=file.stem
+        s=normalize_calculator_nav(s,n)
         if n=='index':
             s=set_metadata(s,'Solar Panels, Batteries & Home Energy Australia | Save Planet','Explore solar panel installation, home battery storage, heat pump hot water, air conditioning and free energy calculators from Save Planet across Australia.',BASE,'assets/banner-solar.webp')
             s=once(s,'</head>','<meta name="google-site-verification" content="'+VERIFY+'"></head>','Search Console verification')
