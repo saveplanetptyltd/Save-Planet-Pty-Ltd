@@ -1,6 +1,6 @@
 """Build the preserved public website and append validated editorial JSON pages."""
 from pathlib import Path
-import datetime as dt, html, json, re, shutil, zipfile
+import datetime as dt, html, json, os, re, shutil, zipfile
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 ROOT=Path(__file__).resolve().parent
@@ -60,6 +60,57 @@ if cards:
     s=s.replace('<option>Rebates</option>','<option>Rebates</option><option>EV charging</option>',1)
     index.write_text(s)
     tree.write(sitemap,encoding='utf-8',xml_declaration=True)
+# Responsive enhancement stays separate from the preserved website archive. It
+# applies to all current pages and each newly generated daily blog article.
+for filename in ('mobile-responsive.css', 'mobile-navigation.js'):
+    shutil.copyfile(ROOT/filename, OUT/'assets'/filename)
+mobile_style='<link rel="stylesheet" href="assets/mobile-responsive.css">'
+mobile_script='<script src="assets/mobile-navigation.js" defer></script>'
+mobile_toggle=('<button type="button" class="sp-mobile-nav-toggle" aria-controls="navigation" '
+               'aria-expanded="false"><span class="sp-menu-icon" aria-hidden="true">'
+               '<i></i><i></i><i></i></span><span class="sp-menu-label">Menu</span></button>')
+responsive_pages=0
+for file in OUT.glob('*.html'):
+    original=file.read_text()
+    if 'href="assets/style.css"' not in original:
+        continue
+    if '</head>' not in original:
+        raise ValueError('Missing HTML head: '+file.name)
+    extras=mobile_style
+    if 'id="navigation"' in original and '<a class="btn nav-quote"' in original:
+        original=original.replace('<a class="btn nav-quote"',mobile_toggle+'<a class="btn nav-quote"',1)
+        extras+=mobile_script
+    file.write_text(original.replace('</head>',extras+'</head>',1))
+    responsive_pages+=1
+# Width-specific QA is published only in Netlify Deploy Previews, never production.
+if os.environ.get('CONTEXT')=='deploy-preview':
+    shutil.copyfile(ROOT/'mobile-layout-check.html',OUT/'mobile-layout-check.html')
+# Netlify prettifies URL paths; the existing quote dialog and product-category
+# highlight should work with clean URLs as well as the original .html links.
+menu_file=OUT/'assets'/'menu.js'
+menu_src=menu_file.read_text()
+for old,new in (
+    ("location.pathname.endsWith('/catalogue.html')", r"/\/catalogue(?:\.html)?\/?$/.test(location.pathname)"),
+    ("destination.pathname.endsWith('/contact.html')", r"/\/contact(?:\.html)?\/?$/.test(destination.pathname)"),
+):
+    if menu_src.count(old)!=1: raise ValueError('Unexpected menu source: '+old)
+    menu_src=menu_src.replace(old,new)
+menu_file.write_text(menu_src)
+# Preserve the existing desktop transitions and 2-second timing. Phones and
+# tablets use distinct low-motion variants that never wipe the entire image or text.
+showcase_file=OUT/'assets'/'showcase.js'
+showcase_src=showcase_file.read_text()
+for old,new in (
+    ('if (canAnimate && index === 1) fracturePrevious();',
+     "const compactLayout = matchMedia('(max-width: 960px)').matches;\n      if (canAnimate && index === 1 && !compactLayout) fracturePrevious();"),
+    ('const frames = index === 0 ? [',
+     "const frames = compactLayout ? (index === 0 ? [\n          {opacity:.87,transform:'scale(1.015)'},{opacity:1,transform:'none'}\n        ] : index === 1 ? [\n          {filter:'brightness(.78)'},{filter:'brightness(1)'}\n        ] : [\n          {opacity:.87,transform:'translateY(-4px)'},{opacity:1,transform:'none'}\n        ]) : index === 0 ? ["),
+    ("{opacity:0,transform:'translateY(22px)'},", "{opacity:compactLayout?.88:0,transform:compactLayout?'translateY(4px)':'translateY(22px)'},"),
+):
+    if showcase_src.count(old)!=1: raise ValueError('Unexpected showcase source: '+old)
+    showcase_src=showcase_src.replace(old,new)
+showcase_file.write_text(showcase_src)
+print('Responsive page count:',responsive_pages)
 assert 'data-netlify="true"' in (OUT/'contact.html').read_text()
 assert (OUT/'thank-you.html').exists() and (OUT/'_redirects').exists()
 print('Validated site build; new articles:',len(cards))
