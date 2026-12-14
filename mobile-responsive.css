@@ -2,7 +2,7 @@
 .sp-mobile-nav-toggle{display:none}
 @media (max-width: 960px) {
   :root{--sp-gutter:clamp(16px,4vw,28px);--sp-contact-space:68px}
-  html{scroll-padding-top:82px}
+  html{scroll-padding-top:124px}
   body{font-size:16px;line-height:1.55}
   .wrap{width:calc(100% - 2 * var(--sp-gutter));max-width:1320px}
   main,main section,main article,main .wrap,main form,main fieldset,
@@ -30,7 +30,7 @@
   .top{z-index:10}
   .top .nav{width:calc(100% - 2 * var(--sp-gutter));display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;min-height:64px}
   .top .nav>a:first-child{grid-column:1;grid-row:1;min-width:0}
-  .top .nav>a:first-child img{width:min(100%,158px);height:48px;object-fit:contain;object-position:left center}
+  .top .nav>a:first-child img{width:min(100%,158px);height:48px;object-fit:cover;object-position:center 54%}
   .top .nav .nav-quote{grid-column:3;grid-row:1;min-height:44px;padding:9px 12px;font-size:13px;white-space:nowrap}
   .sp-mobile-nav-toggle{grid-column:2;grid-row:1;display:none;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 10px;border:1px solid #ccded2;background:#f2f7f2;color:#163c2d;border-radius:8px;font:inherit;font-size:13px;font-weight:700;line-height:1}
   .sp-mobile-nav-toggle .sp-menu-icon{width:16px;height:16px;display:grid;align-content:center;gap:3px}
@@ -199,13 +199,14 @@
   .footer-brand img{max-width:160px}
   .footer-social a{min-width:44px;min-height:44px;display:grid;place-items:center}
   .footer-company{font-size:13px;overflow-wrap:anywhere}
-  /* Mobile contact buttons occupy the lower left; the live chat owns the lower right. */
-  .quick-contact{right:auto;left:max(8px,env(safe-area-inset-left,0px));bottom:max(9px,calc(env(safe-area-inset-bottom,0px) + 8px));display:flex;align-items:center;gap:6px;z-index:5;max-width:calc(100% - 152px)}
-  .quick-contact a,.quick-contact .fast-whatsapp{min-height:44px;padding:8px 11px;white-space:nowrap;line-height:1.2;font-size:0;gap:5px}
+  /* Phone/WhatsApp live in a normal-flow strip, not over the hero or form. */
+  .quick-contact{position:static;right:auto;left:auto;bottom:auto;display:flex;align-items:center;gap:8px;width:calc(100% - 2 * var(--sp-gutter));max-width:100%;margin:0 auto;padding:0 0 9px;z-index:auto}
+  .quick-contact a,.quick-contact .fast-whatsapp{flex:1 1 0;min-width:0;min-height:42px;padding:8px;white-space:nowrap;line-height:1.2;font-size:13px;gap:6px;box-shadow:none;border-radius:8px}
   .quick-contact .fast-whatsapp img{width:19px;height:19px}
-  .quick-contact .fast-whatsapp::after{content:"WhatsApp";font-size:12px}
-  .quick-contact .fast-call::after{content:"Call";font-size:13px}
   .back-top{display:none}
+  .contact-layout #quote-form{grid-row:1}
+  .contact-layout .contact-sidebar{grid-row:2}
+
 }
 @media (max-width: 640px) {
   .split,.package-grid,.campaign-card-grid,.service-grid,.rebate-grid,.about-value-grid,
@@ -246,8 +247,7 @@
   .footer-brand{grid-column:auto}
   .contact-layout #quote-form .checkbox-group{grid-template-columns:1fr}
   .quick-contact a,.quick-contact .fast-whatsapp{padding:8px 9px}
-  .quick-contact .fast-whatsapp::after{content:"WhatsApp";font-size:11px}
-  .fast-call::after{font-size:12px}
+  .quick-contact a,.quick-contact .fast-whatsapp{font-size:12px}
   .energy-flow-diagram{grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,1fr);gap:3px}
   .energy-flow-node{font-size:11px}
   .energy-flow-icon{transform:scale(.76)}
@@ -257,8 +257,6 @@
   :root{--sp-gutter:12px}
   .top .nav .nav-quote,.sp-mobile-nav-toggle{padding:7px;font-size:11px}
   .sp-mobile-nav-toggle .sp-menu-icon{width:12px}
-  .quick-contact .fast-whatsapp::after{content:none}
-  .quick-contact .fast-whatsapp{min-width:44px}
   .energy-flow-panel{padding:12px 9px}
   .energy-flow-icon{transform:scale(.72)}
 }
@@ -266,5 +264,4 @@
   .top{position:relative}
   .top .nav .main-ribbon{max-height:42vh}
   .top .products-menu:not([hidden]){max-height:30vh}
-  .quick-contact{position:static;margin:12px max(10px,var(--sp-gutter));max-width:none}
 }

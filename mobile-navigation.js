@@ -24,7 +24,17 @@
       toggle.focus();
     }
   });
-  const onResize = () => { if (!mobile.matches) setOpen(false); };
+  const contact = document.querySelector('.quick-contact');
+  const contactHome = document.createComment('Save Planet quick contact original position');
+  if (contact) contact.before(contactHome);
+  const onResize = () => {
+    if (contact) {
+      if (mobile.matches) header.append(contact);
+      else contactHome.after(contact);
+    }
+    if (!mobile.matches) setOpen(false);
+  };
+  onResize();
   if (mobile.addEventListener) mobile.addEventListener('change', onResize);
   else if (mobile.addListener) mobile.addListener(onResize);
 })();
