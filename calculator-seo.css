@@ -1,0 +1,49 @@
+/* Calculator resources and mobile-first readable layout. */
+.calculator-switch{background:#eaf3eb;border-bottom:1px solid #cfdfd3;padding:12px 0}
+.calculator-switch>.wrap{display:flex;align-items:stretch;flex-wrap:wrap;gap:9px}
+.calculator-switch a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border:1px solid #b5cdbc;border-radius:8px;text-decoration:none;color:#174632;background:#fff;font-size:.91rem;font-weight:650;flex:1 1 210px;text-align:center}
+.calculator-switch a[aria-current=page]{color:white;background:#176145;border-color:#176145}
+.calc-breadcrumb{color:inherit;text-decoration:underline;display:inline-block;font-size:.88rem;margin-bottom:8px}
+.savings-hero{background-image:url('banner-solar.webp')}
+.calc-hero .calc-breadcrumb{color:#dceee3}
+.calculator-guide h2{margin-top:26px}
+.calculator-guide h2:first-child{margin-top:0}
+.calculator-guide p{max-width:85ch;color:#39564a}
+.calculator-explainer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0 28px}
+.calculator-explainer article{padding:20px;background:#edf5ed;border:1px solid #d6e5d8;border-radius:13px;min-width:0}
+.calculator-explainer h3{font-size:1.2rem;line-height:1.25}
+.calculator-guide details{background:white;border:1px solid #d7e5db;border-radius:10px;margin:8px 0;padding:0 16px}
+.calculator-guide summary{padding:14px 0;min-height:44px;cursor:pointer;font-weight:700;color:#164c37}
+.calculator-guide details p{margin-bottom:17px}
+.calculator-source{font-size:.88rem;padding-top:16px;color:#3e5c4d}
+.calculator-source a{color:#146046;text-decoration:underline;overflow-wrap:anywhere}
+.calc-note{margin:0;color:#52695b;font-size:.9rem;line-height:1.5}
+.savings-grid .calc-results{top:105px}
+.savings-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.savings-result-tile{display:grid;gap:7px;padding:14px 12px;border:1px solid #ffffff40;background:#ffffff10;border-radius:12px;min-width:0}
+.savings-result-tile span,.savings-result-tile small{font-size:.87rem;color:#e5f4e9}
+.savings-result-tile strong{font-size:clamp(1.45rem,3vw,2.4rem);line-height:1.1;overflow-wrap:anywhere}
+.savings-highlight{background:#fce6cd;color:#14392b}
+.savings-highlight span,.savings-highlight small{color:#315a45}
+.savings-difference{display:grid;gap:4px;padding:16px 0;border-bottom:1px solid #ffffff35}
+.savings-difference strong{color:#ffb571;font-size:1.7rem}
+.savings-metrics{display:grid;gap:0;margin:10px 0 16px}
+.savings-metrics>div{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:10px 0;border-bottom:1px solid #ffffff25}
+.savings-metrics span{font-size:.89rem;color:#dcefe0;max-width:59%}
+.savings-metrics strong{text-align:right;min-width:0;overflow-wrap:anywhere}
+.savings-grid #sv-output[hidden]{display:none}
+.savings-grid #sv-output h3{font-size:1.15rem;color:white;margin-top:20px}
+.calculator-comparison-section{background:#eef5ee;padding:clamp(30px,4vw,58px) 0}
+.calculator-comparison-section h2{font-size:clamp(1.7rem,3.4vw,2.65rem);line-height:1.15}
+.calculator-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.calculator-card{display:flex;align-items:flex-start;flex-direction:column;min-width:0;background:white;border:1px solid #cfe1d3;border-top:3px solid #f39b50;padding:22px;border-radius:14px}
+.calculator-card h3{font-size:clamp(1.18rem,2vw,1.4rem);margin-bottom:10px}
+.calculator-card p{color:#466456;max-width:52ch;margin:0 0 16px}
+.calculator-card .btn{margin-top:auto}
+.calculator-related{padding:24px 0;background:#edf5ed}
+.calculator-related .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.calculator-related h2{font-size:clamp(1.35rem,3vw,1.9rem);margin:0 0 6px}
+.calculator-related p{color:#456153;margin:0;max-width:55ch}
+.calculator-related .row{gap:8px}
+@media(max-width:960px){.savings-grid .calc-results{position:static}.calculator-explainer{grid-template-columns:1fr}.calculator-related .wrap{align-items:flex-start}.savings-result-tile strong{font-size:clamp(1.4rem,5vw,2.25rem)}}
+@media(max-width:620px){.calculator-card-grid{grid-template-columns:1fr}.calculator-card{padding:18px}.calculator-card .btn,.calculator-related .row,.calculator-related .btn{width:100%}.calculator-switch a{flex:1 1 100%}.savings-metrics>div{gap:8px}.savings-metrics strong{font-size:.94rem}.savings-result-tile{padding:12px 9px}}
