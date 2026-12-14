@@ -1,6 +1,6 @@
 """Build the preserved public website and append validated editorial JSON pages."""
 from pathlib import Path
-import datetime as dt, html, json, re, shutil, zipfile
+import datetime as dt, html, json, os, re, shutil, zipfile
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 ROOT=Path(__file__).resolve().parent
@@ -60,6 +60,32 @@ if cards:
     s=s.replace('<option>Rebates</option>','<option>Rebates</option><option>EV charging</option>',1)
     index.write_text(s)
     tree.write(sitemap,encoding='utf-8',xml_declaration=True)
+# Responsive enhancement stays separate from the preserved website archive. It
+# applies to all current pages and each newly generated daily blog article.
+for filename in ('mobile-responsive.css', 'mobile-navigation.js'):
+    shutil.copyfile(ROOT/filename, OUT/'assets'/filename)
+mobile_style='<link rel="stylesheet" href="assets/mobile-responsive.css">'
+mobile_script='<script src="assets/mobile-navigation.js" defer></script>'
+mobile_toggle=('<button type="button" class="sp-mobile-nav-toggle" aria-controls="navigation" '
+               'aria-expanded="false"><span class="sp-menu-icon" aria-hidden="true">'
+               '<i></i><i></i><i></i></span><span class="sp-menu-label">Menu</span></button>')
+responsive_pages=0
+for file in OUT.glob('*.html'):
+    original=file.read_text()
+    if 'href="assets/style.css"' not in original:
+        continue
+    if '</head>' not in original:
+        raise ValueError('Missing HTML head: '+file.name)
+    extras=mobile_style
+    if 'id="navigation"' in original and '<a class="btn nav-quote"' in original:
+        original=original.replace('<a class="btn nav-quote"',mobile_toggle+'<a class="btn nav-quote"',1)
+        extras+=mobile_script
+    file.write_text(original.replace('</head>',extras+'</head>',1))
+    responsive_pages+=1
+# Width-specific QA is published only in Netlify Deploy Previews, never production.
+if os.environ.get('CONTEXT')=='deploy-preview':
+    shutil.copyfile(ROOT/'mobile-layout-check.html',OUT/'mobile-layout-check.html')
+print('Responsive page count:',responsive_pages)
 assert 'data-netlify="true"' in (OUT/'contact.html').read_text()
 assert (OUT/'thank-you.html').exists() and (OUT/'_redirects').exists()
 print('Validated site build; new articles:',len(cards))
