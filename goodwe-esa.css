@@ -5,8 +5,27 @@
 #goodwe-esa strong{font-size:clamp(46px,5vw,72px)}
 #goodwe-esa p{font:inherit;color:inherit;margin:10px 0 18px}
 #goodwe-esa a{display:inline-block;color:inherit;font-weight:bold;padding:10px 0;text-decoration:underline}
-#goodwe-esa .esa-copy>div a:first-child{background:#ffca50;color:#103a28;border-radius:30px;padding:14px 21px;margin-right:12px;text-decoration:none}
-#goodwe-esa .esa-copy>a{font-size:15px;font-weight:400}
+#goodwe-esa .offer-info>div a:first-child{background:#ffca50;color:#103a28;border-radius:30px;padding:14px 21px;margin-right:12px;text-decoration:none}
+#goodwe-esa .offer-info>a{font-size:15px;font-weight:400}
 @media(max-width:860px){#goodwe-esa:not([hidden]){grid-template-columns:100%;text-align:center;font-size:16px}#goodwe-esa .esa-photo{height:auto;aspect-ratio:1.28}#goodwe-esa .esa-copy{padding:20px}}
-#goodwe-esa .esa-copy>img{display:inline-block;width:126px;height:auto;mix-blend-mode:multiply;object-fit:contain}
+#goodwe-esa .offer-info>img{display:inline-block;width:126px;height:auto;mix-blend-mode:multiply;object-fit:contain}
 #goodwe-esa b{white-space:nowrap}
+
+#goodwe-esa .offer-pair{display:grid}
+#goodwe-esa .offer-info{grid-area:1/1;display:grid;grid-template-rows:subgrid;grid-row:1/9;justify-items:start}
+#goodwe-esa .offer-info[inert]{visibility:hidden}
+#goodwe-esa .offer-info>img{height:55px;object-position:left}
+#goodwe-esa .offer-info .poster-link{grid-row:8}
+
+#goodwe-esa .esa-photo{position:relative;overflow:hidden}
+#goodwe-esa .esa-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .48s ease,transform .6s ease}
+#goodwe-esa .esa-photo img[aria-hidden=true]{opacity:0;transform:translateX(2%) scale(1.05)}
+#goodwe-esa .offer-picker{display:flex;gap:6px;margin-bottom:8px}
+#goodwe-esa .offer-picker button{background:transparent;border:1px solid #063f2d55;border-radius:25px;color:inherit;padding:9px 14px;min-height:40px;font:bold 14px Arial;cursor:pointer}
+#goodwe-esa .offer-picker button[aria-pressed=true]{background:#063f2d;color:white}
+@media(max-width:860px){
+#goodwe-esa .offer-picker{justify-content:center}
+#goodwe-esa .offer-info{justify-items:center}
+#goodwe-esa .offer-info>img{object-position:center}
+}
+@media(prefers-reduced-motion:reduce){#goodwe-esa .esa-photo img{transition:none}}

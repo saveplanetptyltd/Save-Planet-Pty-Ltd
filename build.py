@@ -123,6 +123,8 @@ markup = home.read_text()
 anchor = '<section class="brand-strip"'
 assert markup.count(anchor) == 1
 shutil.copyfile(ROOT / 'goodwe-esa.webp', OUT / 'assets/goodwe-esa.webp')
+for asset in ('fox-kit.webp', 'fox-offer.webp', 'goodwe-offer.webp'):
+    shutil.copyfile(ROOT / asset, OUT / 'assets' / asset)
 offer = (ROOT / 'goodwe-esa.html').read_text()
 markup = markup.replace('</head>', '<link rel="stylesheet" href="assets/goodwe-esa.css"></head>')
 shutil.copyfile(ROOT / 'goodwe-esa.css', OUT / 'assets/goodwe-esa.css')

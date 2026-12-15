@@ -1,13 +1,64 @@
-<section id="goodwe-esa" aria-label="GoodWe ESA battery offer" hidden>
+<section id="goodwe-esa" aria-label="January energy offers" aria-roledescription="carousel" hidden>
 <div class="esa-copy">
-<img src="assets/brand-image-06.webp" alt="GoodWe" width="120" height="55">
+<div class="offer-picker">
+<button type="button" aria-pressed="true">Fox ESS</button>
+<button type="button" aria-pressed="false">GoodWe</button>
+<button type="button">Pause</button>
+</div>
+<div class="offer-pair">
+<div class="offer-info" ><img src="assets/brand-image-04.webp" alt="Fox ESS" width="120" height="55">
+<h2>Solar + battery</h2>
+<p>6.65 kW solar panels · Fox ESS KH9.9 inverter · CQ7 28 kWh battery</p>
+<strong>$6,499</strong>
+<p>Installation before <b>31 January 2027</b>.</p>
+<div><a href="/contact?package=Fox+ESS+6.65+kW+solar+%2B+KH9.9+inverter+%2B+CQ7+28+kWh+battery+%E2%80%93+%246%2C499">Get a free quote &rarr;</a> <a href="tel:1300362724">1300 362 724</a></div>
+<a href="mailto:info@saveplanet.com.au?subject=Fox%20ESS%20enquiry">info@saveplanet.com.au</a>
+<a class="poster-link" href="assets/fox-offer.webp" target="_blank" rel="noopener">View poster &#8599;</a></div>
+<div class="offer-info" inert><img src="assets/brand-image-06.webp" alt="GoodWe" width="120" height="55">
 <h2>GoodWe ESA</h2>
 <p>9.99 kW / 27 kWh · Single-phase battery system</p>
 <strong>$6,999</strong>
 <p>Only a few installation slots left before <b>31 January 2027</b>.</p>
 <div><a href="/contact?package=GoodWe+ESA+9.99+kW+%2F+27+kWh+single-phase+%E2%80%93+%246%2C999">Get a free quote &rarr;</a> <a href="tel:1300362724">1300 362 724</a></div>
 <a href="mailto:info@saveplanet.com.au?subject=GoodWe%20ESA%20enquiry">info@saveplanet.com.au</a>
+<a class="poster-link" href="assets/goodwe-offer.webp" target="_blank" rel="noopener">View poster &#8599;</a></div>
+</div></div>
+<div class="esa-photo">
+<img src="assets/fox-kit.webp" alt="Fox ESS inverter, battery and solar panel">
+<img src="assets/goodwe-esa.webp" alt="GoodWe ESA battery beside a solar panel" aria-hidden="true">
 </div>
-<img class="esa-photo" src="assets/goodwe-esa.webp" width="1254" height="1254" alt="Illustration of the GoodWe ESA battery beside a solar panel">
 </section>
-<script>if(Date.now()<Date.parse('2027-01-31T00:00:00+11:00'))document.getElementById('goodwe-esa').hidden=false</script>
+<script>
+(()=>{
+ const root=document.getElementById('goodwe-esa');
+ const expires=Date.parse('2027-01-31T00:00:00+11:00');
+ if(Date.now()>=expires)return;
+ root.hidden=false;
+ const buttons=root.querySelectorAll('button'), toggle=buttons[2];
+ const photos=root.querySelectorAll('.esa-photo img'), cards=root.querySelectorAll('.offer-info');
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let active=0, timer, playing=!motion.matches;
+ function show(n){
+   active=n;
+   cards.forEach((card,i)=>{
+     card.inert=i!==n;
+     buttons[i].setAttribute('aria-pressed',String(i===n));
+     photos[i].setAttribute('aria-hidden',String(i!==n));
+   });
+ }
+ function schedule(){
+   clearTimeout(timer);
+   toggle.textContent=playing?'Pause':'Play';
+   if(Date.now()>=expires){root.hidden=true;return}
+   if(playing&&!document.hidden)timer=setTimeout(()=>{show(1-active);schedule()},2000);
+ }
+ function stop(){playing=false;schedule()}
+ buttons[0].onclick=buttons[1].onclick=e=>{stop();show(e.currentTarget===buttons[0]?0:1)};
+ toggle.onclick=()=>{playing=!playing;schedule()};
+ root.addEventListener('focusin',e=>{if(e.target!==toggle)stop()});
+ root.querySelectorAll('a').forEach(a=>a.addEventListener('pointerenter',stop));
+ document.addEventListener('visibilitychange',schedule);
+ motion.addEventListener('change',stop);
+ schedule();
+})();
+</script>
