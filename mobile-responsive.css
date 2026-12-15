@@ -265,3 +265,32 @@
   .top .nav .main-ribbon{max-height:42vh}
   .top .products-menu:not([hidden]){max-height:30vh}
 }
+
+/* Enquiry form: keep multiline legends inside the fieldset border. */
+.quote-popup .quote-popup-header{padding:16px clamp(14px,2.6vw,24px)}
+.quote-popup #quote-popup-title{font-size:clamp(20px,3vw,28px);line-height:1.16;letter-spacing:-.025em}
+.quote-popup .quote-popup-header p{font-size:clamp(14px,1.6vw,16px);line-height:1.4}
+.quote-popup .quote-popup-header .btn{font-size:14px;min-height:42px}
+.quote-popup-page .contact-layout #quote-form{padding:clamp(14px,3.3vw,24px);gap:16px;font-size:16px}
+.quote-popup-page .contact-layout #quote-form label{font-size:16px;line-height:1.45}
+.quote-popup-page .contact-layout #quote-form h3{font-size:22px;color:#104a35;line-height:1.2;letter-spacing:-.02em}
+.quote-popup-page .contact-layout #quote-form .contact-form-title{font-size:clamp(23px,4vw,28px)}
+.contact-layout #quote-form fieldset{padding:14px clamp(12px,2.5vw,18px) 12px}
+.contact-layout #quote-form fieldset>legend{float:left;width:100%;padding:0;margin:0 0 10px;font-size:clamp(16px,2.3vw,17px);line-height:1.45;font-weight:600;color:#123f31}
+.contact-layout #quote-form fieldset>legend+*{clear:both}
+.contact-layout #quote-form .radio-group{gap:10px}
+.contact-layout #quote-form .radio-item{align-items:center;justify-content:center;min-width:90px;min-height:44px;padding:7px 15px;border-radius:9px;border:1px solid #cbd9d1;background:white;font-weight:600}
+.contact-layout #quote-form .radio-item:has(:checked){background:#ecf8f0;border-color:#16714f;color:#105b3d}
+.contact-layout #quote-form .radio-item input[type=radio]{margin:0}
+.contact-layout #quote-form .consent-check{gap:12px;align-items:flex-start;line-height:1.5}
+.contact-layout #quote-form .consent-check input[type=checkbox]{margin:2px 0 0;width:20px;height:20px}
+.contact-layout #quote-form button.btn{font-size:19px;font-weight:700;min-height:54px}
+.quote-popup-page .contact-layout #quote-form .notice{font-size:14px;line-height:1.5}
+@media(max-width:480px){
+ .quote-popup .quote-popup-header{padding:12px}
+ .quote-popup-page .contact-layout #quote-form .consent-check{font-size:15px}
+ .contact-layout #quote-form .radio-item{flex:1;min-width:0;padding:6px}
+}
+.quote-popup-page #enquiry.contact-layout>.wrap.split{width:100%;max-width:none;padding-inline:0;margin-inline:0}
+.quote-popup .quote-popup-header,.quote-popup .quote-popup-link{padding-inline:clamp(14px,3.3vw,24px)}
+.quote-popup .quote-popup-link{font-size:14px}
