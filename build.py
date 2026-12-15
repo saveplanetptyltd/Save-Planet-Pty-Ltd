@@ -116,3 +116,14 @@ print('Responsive page count:',responsive_pages+1)
 assert 'data-netlify="true"' in (OUT/'contact.html').read_text()
 assert (OUT/'thank-you.html').exists() and (OUT/'_redirects').exists()
 print('Validated site build; new articles:',len(cards))
+
+# Keep the campaign separate from the archived homepage and rotating slides.
+home = OUT / 'index.html'
+markup = home.read_text()
+anchor = '<section class="brand-strip"'
+assert markup.count(anchor) == 1
+shutil.copyfile(ROOT / 'goodwe-esa.webp', OUT / 'assets/goodwe-esa.webp')
+offer = (ROOT / 'goodwe-esa.html').read_text()
+markup = markup.replace('</head>', '<link rel="stylesheet" href="assets/goodwe-esa.css"></head>')
+shutil.copyfile(ROOT / 'goodwe-esa.css', OUT / 'assets/goodwe-esa.css')
+home.write_text(markup.replace(anchor, offer + anchor))
