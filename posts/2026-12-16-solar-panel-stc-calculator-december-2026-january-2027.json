@@ -1,0 +1,90 @@
+{
+  "title": "Solar panel STC calculator: compare December 2026 and January 2027",
+  "slug": "solar-panel-stc-calculator-december-2026-january-2027",
+  "description": "Use the solar panel STC calculator to compare December 2026 and January 2027 for the same rooftop system. Follow a 6.65 kW worked example for Melton and Melbourne, then check what your quote assumes.",
+  "category": "Solar panels",
+  "date": "2026-12-16",
+  "keywords": [
+    "solar panel STC calculator",
+    "solar STC calculator Australia",
+    "solar rebate calculator by postcode",
+    "January 2027 solar STC estimate",
+    "December 2026 solar rebate estimate",
+    "solar panel deeming period 2027",
+    "6.65 kW solar STC estimate",
+    "Melton 3337 solar rebate calculator",
+    "Melbourne solar calculator",
+    "solar postcode zone 3 and zone 4",
+    "Jinko Tiger Neo 475 W solar panels",
+    "compare solar installation quotes Melbourne",
+    "what happens if solar installation is delayed",
+    "find STC value on a solar quote",
+    "solar savings payback calculator Australia"
+  ],
+  "sections": [
+    {
+      "heading": "The same rooftop system can have two different certificate estimates",
+      "paragraphs": [
+        "If your rooftop solar quote was priced for December but the job may finish in January, put both dates into the solar panel STC calculator before you compare prices. The Clean Energy Regulator lists a five-year deeming period for qualifying small-scale solar installed in 2026 and four years for 2027. With the same panels and postcode, that change can reduce the number of certificates even though the equipment itself has not changed.",
+        "Small-scale Technology Certificates (STCs) are not a guaranteed cash payment. A quote may already reflect an upfront discount based on the estimated certificate value. Ask whether that amount is built into the shown price and who is responsible for arranging the certificates, so you do not subtract the same discount twice."
+      ]
+    },
+    {
+      "heading": "What to enter in the solar rebate calculator",
+      "paragraphs": [
+        "Start with Solar only in the Save Planet rebate calculator. Enter the postcode where the panels will actually be installed, the total rated panel capacity in kilowatts, a realistic installation date and an assumed value per certificate. Use the panel array size, not the inverter rating. For example, 14 panels each rated at 475 W make 6,650 W, or 6.65 kW. One Jinko Tiger Neo III product family includes a 475 W option; enter the actual panel count and wattage specified on your quote regardless of brand.",
+        "Save the first result, then change only the date across the year boundary. Keep the STC value the same in both runs so the comparison isolates the date. If the company quoting the job has supplied a different effective dollar value per certificate, rerun both dates using that value before comparing with the paperwork."
+      ]
+    },
+    {
+      "heading": "Worked example: 6.65 kW in Melton and central Melbourne",
+      "paragraphs": [
+        "For an eligible 6.65 kW system at postcode 3337, the regulator’s postcode table gives Zone 3 and a rating of 1.382. Multiply 6.65 by 1.382 by five years in December 2026 and round the result down to 45 STCs. Change the date to January 2027 and use four years: the estimate becomes 36 STCs. At an assumed $38 per certificate, that is $1,710 versus $1,368, a difference of $342 before any different quote terms or fees. The $38 is a worked-example assumption, not a current market price or a promised discount.",
+        "If the installation is instead at Melbourne postcode 3000, use Zone 4 and 1.185. With everything else unchanged, the estimate is 39 STCs in December and 31 in January. Nearby postcodes can sit in different zones, so don’t reuse either result for another property. The certificate-zone rating is part of the STC formula, not a prediction of what a particular roof will generate."
+      ]
+    },
+    {
+      "heading": "Get a written answer for a job that might slip into January",
+      "paragraphs": [
+        "Ask for the panel wattage and count, the postcode and date assumed, the estimated STC count and the certificate discount as separate quote lines. Then ask: ‘If completion moves into January, does the installed price stay fixed, or does the certificate discount get recalculated?’ Ask the retailer to point to the relevant quote term rather than relying on an informal booking estimate.",
+        "Compare the scope at the same time. A quote with more certificates is not automatically the better buy if another quote includes work you will need, such as switchboard changes or a different mounting layout. Compare the final amount payable for equivalent equipment and inclusions. Allow for a realistic installation timeline rather than relying on a date selected only to produce a higher certificate estimate."
+      ]
+    },
+    {
+      "heading": "Frequently asked questions about solar STC estimates",
+      "paragraphs": [
+        "Does paying a deposit in December lock the December calculation? Not by itself. The regulator bases small-scale solar estimates on the installation date, not when the quote was issued or the deposit paid. For certificate calculations the solar system must be complete and capable of producing electricity. Ask what remains to be done if panels are mounted but electrical work is outstanding.",
+        "Does the 2027 battery proposal change the solar-only example above? No. The example uses the published small-scale solar deeming table. If your quote includes storage as well, ask for the battery and solar certificate assumptions to be itemised separately. Use the regulator’s REC Registry calculator to cross-check certificate estimates and treat any proposed battery scenario as separate from the rules currently in force.",
+        "Will a lower STC estimate mean my annual bill savings fall? Not by itself. A smaller certificate discount can change the amount you pay upfront; the annual bill estimate depends on generation, self-consumption, your electricity tariff and the feed-in tariff. Use the separate Save Planet solar savings and payback calculator with the final installed price, after any confirmed discount, to see how the upfront difference affects simple payback."
+      ]
+    },
+    {
+      "heading": "Request a solar quote with both installation-date assumptions",
+      "paragraphs": [
+        "Planning rooftop solar in Melton or Melbourne’s west? Request an itemised quote from Save Planet with the proposed panel capacity and installation postcode. If the job could cross into January, ask to see both date scenarios and which amounts are estimates. Any final certificate entitlement depends on the system and the applicable requirements."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Clean Energy Regulator — solar STC calculation and deeming years",
+      "url": "https://cer.gov.au/schemes/renewable-energy-target/small-scale-renewable-energy-scheme/small-scale-technology-certificates/calculate-small-scale-technology-certificate-entitlements"
+    },
+    {
+      "label": "Clean Energy Regulator — official solar postcode ratings",
+      "url": "https://cer.gov.au/document/postcode-zone-ratings-and-zones-solar-panel-systems"
+    },
+    {
+      "label": "REC Registry — official small generation unit STC calculator",
+      "url": "https://www.rec-registry.gov.au/rec-registry/app/calculators/sgu-stc-calculator"
+    },
+    {
+      "label": "Clean Energy Regulator — installation information for STC claims",
+      "url": "https://cer.gov.au/document/sgu-collecting-mandatory-information-create-stcs"
+    },
+    {
+      "label": "JinkoSolar Australia — Tiger Neo III module datasheet",
+      "url": "https://jinkosolar.com.au/wp-content/uploads/2026/05/Datasheet-JKM475-510N-51QL6-DB-F3C2-OC.pdf"
+    }
+  ]
+}
