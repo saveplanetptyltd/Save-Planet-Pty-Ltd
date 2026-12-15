@@ -1,12 +1,12 @@
-#goodwe-esa:not([hidden]){display:grid;grid-template-columns:55% 45%;max-width:1180px;width:92%;margin:36px auto;border-radius:24px;overflow:hidden;background:#faf5eb;color:#063f2d;font:17px/1.45 Arial,sans-serif}
-#goodwe-esa .esa-copy{align-self:center;padding:5% 8%}
-#goodwe-esa .esa-photo{width:100%;height:100%;min-height:0;object-fit:cover}
+#goodwe-esa:not([hidden]){display:grid;grid-template-columns:55% 45%;max-width:none;width:100%;margin:0;border-radius:0;overflow:hidden;background:#faf5eb;color:#063f2d;font:17px/1.45 Arial,sans-serif}
+#goodwe-esa .esa-copy{align-self:center;padding:32px 6% 32px clamp(8%, 50vw - 590px, 36%)}
+#goodwe-esa .esa-photo{width:100%;height:auto;align-self:stretch;aspect-ratio:1.26;min-height:0;object-fit:cover}
 #goodwe-esa h2,#goodwe-esa strong{display:block;font:bold clamp(36px,4.4vw,62px)/1.08 Arial,sans-serif;letter-spacing:-.045em;color:inherit;margin:0}
 #goodwe-esa strong{font-size:clamp(46px,5vw,72px)}
 #goodwe-esa p{font:inherit;color:inherit;margin:10px 0 18px}
 #goodwe-esa a{display:inline-block;color:inherit;font-weight:bold;padding:10px 0;text-decoration:underline}
 #goodwe-esa .esa-copy>div a:first-child{background:#ffca50;color:#103a28;border-radius:30px;padding:14px 21px;margin-right:12px;text-decoration:none}
 #goodwe-esa .esa-copy>a{font-size:15px;font-weight:400}
-@media(max-width:860px){#goodwe-esa:not([hidden]){grid-template-columns:100%;text-align:center;font-size:16px;max-width:560px}#goodwe-esa .esa-photo{height:auto;aspect-ratio:1.28}#goodwe-esa .esa-copy{padding:20px}}
+@media(max-width:860px){#goodwe-esa:not([hidden]){grid-template-columns:100%;text-align:center;font-size:16px}#goodwe-esa .esa-photo{height:auto;aspect-ratio:1.28}#goodwe-esa .esa-copy{padding:20px}}
 #goodwe-esa .esa-copy>img{display:inline-block;width:126px;height:auto;mix-blend-mode:multiply;object-fit:contain}
 #goodwe-esa b{white-space:nowrap}
