@@ -1,0 +1,91 @@
+{
+  "title": "Solar payback calculator: is a larger system worth it with a low feed-in tariff?",
+  "slug": "solar-payback-calculator-low-feed-in-tariff-larger-system",
+  "date": "2026-12-18",
+  "category": "Solar panels",
+  "description": "Use an Australian solar payback calculator to compare 6.65 kW and 10.45 kW quotes at low feed-in rates, and see how long the extra panels could take to pay back.",
+  "keywords": [
+    "solar payback calculator Australia",
+    "solar calculator for low feed-in tariff",
+    "compare 6.65 kW and 10.45 kW solar",
+    "extra solar panels payback",
+    "larger solar system worth it",
+    "solar payback with no feed-in tariff",
+    "solar savings calculator Melbourne",
+    "solar export rate cents per kWh",
+    "solar self-consumption vs export",
+    "marginal solar payback",
+    "solar system size comparison Melbourne",
+    "Jinko Tiger Neo III 475 W solar panel quote",
+    "low solar feed-in tariff Melbourne",
+    "Australian solar export limits",
+    "compare net installed solar quotes",
+    "daytime EV charging with rooftop solar"
+  ],
+  "sections": [
+    {
+      "heading": "Compare the extra panels, not just the total savings",
+      "paragraphs": [
+        "If you have two solar quotes, the larger system can have higher estimated annual savings and still take longer to recover the extra cost. The question is what happens to the electricity produced by the additional panels. If you use it in your home, it can replace electricity you would otherwise buy. If you export it, its value depends on your feed-in rate and how much your system is allowed to export. They are not the same thing.",
+        "Run both quotes through the Save Planet solar savings calculator using the same household use and tariff. Then divide the price difference by the difference in estimated annual savings. This is the simple payback on the upgrade from one quote to the other, not the payback on either system as a whole."
+      ]
+    },
+    {
+      "heading": "Model 6.65 kW and 10.45 kW for the same home",
+      "paragraphs": [
+        "Consider a hypothetical Melbourne household comparing 14 versus 22 panels rated at 475 W, such as a 475 W model from the Jinko Tiger Neo III range. The arrays are 6.65 kW and 10.45 kW. Assume the same annual-average daily yield of 3.5 kWh per kW for both arrays, 22 kWh of daily electricity use with half during solar hours, a flat 32 cents per kWh import rate and no battery. Use a $5,400 net installed price for the smaller quote and $7,200 for the larger one. These are made-up inputs, not Save Planet prices, market rates or a forecast.",
+        "On the calculator’s representative day, the two systems generate about 23.3 kWh and 36.6 kWh. Both serve 11 kWh of direct daytime load. The larger array adds roughly 13.3 kWh of daily generation. In this simplified example all of that extra energy is exported, because daytime demand stays the same and there is no battery. The model does not cap exports."
+      ]
+    },
+    {
+      "heading": "Change only the solar feed-in tariff and compare the results",
+      "paragraphs": [
+        "At 5 cents per kWh for exports, the solar savings calculator estimates about $1,509 a year for the smaller system and $1,752 for the larger one. The extra panels add about $243 a year. Comparing the $1,800 difference in the net quotes with the unrounded savings difference gives an illustrative upgrade payback of about 7.4 years.",
+        "At 1 cent per kWh, the model estimates about $1,330 and $1,378 a year respectively. The extra panels add only about $49 a year, and the same $1,800 difference gives about 37.1 years. At zero cents, the extra panels show no positive simple payback under these particular assumptions. Both systems still deliver value from the daytime electricity they replace.",
+        "To reproduce the comparison, set usable battery capacity to 0 and use the net solar-only quote field. Read the solar-only annual savings after each run. Use the export rate on your actual plan, not an advertised rate from another retailer. If an offer pays different rates by time or volume, the calculator’s single flat feed-in rate is a rough sensitivity test, not a tariff comparison."
+      ]
+    },
+    {
+      "heading": "When a larger array deserves a closer look",
+      "paragraphs": [
+        "Daytime EV charging, a scheduled heat pump or a new home office can change how much power you use while the panels are generating. Ask for a second forecast that includes the expected load and shows when the energy would be used. Also ask whether the larger quote puts panels on a different roof face, uses a different inverter, or is subject to an export limit. The two arrays may not have the same yield per kW in practice.",
+        "Use an itemised net installation price after confirmed incentives. The separate Save Planet rebate calculator estimates federal STCs; it is not confirmation of eligibility, and you should not deduct an estimate again if the quote already reflects it. Compare the electricity plan as a whole, including import rates and supply charges, rather than selecting it on the export rate alone."
+      ]
+    },
+    {
+      "heading": "Common questions about solar payback and extra panels",
+      "paragraphs": [
+        "Does a zero feed-in tariff make solar pointless? No. In the example, both arrays still offset daytime grid purchases. It is the exported electricity from the additional panels that earns nothing at the assumed zero rate.",
+        "Can I use this figure as an investment return? No. The model uses one representative day and excludes financing, degradation, export clipping and future tariff changes. Ask for a site-specific annual forecast before deciding."
+      ]
+    },
+    {
+      "heading": "Request two comparable solar quotes",
+      "paragraphs": [
+        "If you are comparing systems in Melbourne, ask Save Planet for itemised quotes at both sizes, with generation, direct use and export assumptions shown separately. Include your current tariff and any planned daytime loads so you can see what the extra panels might actually change."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Australian Government Solar Consumer Guide — how solar pays for itself and batteries reduce bills",
+      "url": "https://www.energy.gov.au/solar/financial-benefits-solar/how-solar-pays-itself-and-batteries-reduce-bills"
+    },
+    {
+      "label": "Australian Government Solar Consumer Guide — electricity plans and feed-in tariffs",
+      "url": "https://www.energy.gov.au/solar/financial-benefits-solar/electricity-pricing-plans-and-tariffs"
+    },
+    {
+      "label": "Victorian Energy Compare — electricity plan comparison",
+      "url": "https://compare.energy.vic.gov.au/"
+    },
+    {
+      "label": "Jinko Solar Australia — Tiger Neo III 475–510 W datasheet",
+      "url": "https://jinkosolar.com.au/wp-content/uploads/2026/05/Datasheet-JKM475-510N-51QL6-DB-F3C1-OC.pdf"
+    },
+    {
+      "label": "Clean Energy Regulator — calculate small-scale technology certificate entitlements",
+      "url": "https://cer.gov.au/schemes/renewable-energy-target/small-scale-renewable-energy-scheme/small-scale-technology-certificates/calculate-small-scale-technology-certificate-entitlements"
+    }
+  ]
+}
