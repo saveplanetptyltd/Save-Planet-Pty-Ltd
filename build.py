@@ -129,3 +129,27 @@ offer = (ROOT / 'goodwe-esa.html').read_text()
 markup = markup.replace('</head>', '<link rel="stylesheet" href="assets/goodwe-esa.css"></head>')
 shutil.copyfile(ROOT / 'goodwe-esa.css', OUT / 'assets/goodwe-esa.css')
 home.write_text(markup.replace(anchor, offer + anchor))
+
+# The same document can be reached with a clean path, .html, or a campaign
+# query. Give each indexable page one preferred URL from the final sitemap.
+# Keep form destinations, package parameters and existing page bodies intact.
+canonical_tag = re.compile(r'<link\b[^>]*\brel=["\']canonical["\'][^>]*>', re.I)
+for loc in ET.parse(sitemap).iterfind('.//{'+ns+'}loc'):
+    url = loc.text or ''
+    name = url.removeprefix(BASE) or 'index.html'
+    if not url.startswith(BASE) or not re.fullmatch(r'[a-zA-Z0-9_-]+\.html', name):
+        raise ValueError('Unexpected sitemap URL: '+url)
+    page = OUT / name
+    document = page.read_text()
+    tag = '<link rel="canonical" href="'+esc(url)+'">'
+    existing = canonical_tag.findall(document)
+    if existing == [tag]:
+        continue
+    if existing or document.count('</head>') != 1:
+        raise ValueError('Check canonical URL and head in '+name)
+    page.write_text(document.replace('</head>', tag+'</head>', 1))
+
+# Netlify applies these exact legacy paths before the fallback in netlify.toml.
+shutil.copyfile(ROOT / '404.html', OUT / '404.html')
+with (OUT / '_redirects').open('a') as redirects:
+    redirects.write('\n'+(ROOT / 'legacy-redirects.txt').read_text())

@@ -10,10 +10,12 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Content-Security-Policy = "frame-ancestors 'self'; object-src 'none'; base-uri 'self'"
 
-# Conservative per-IP limit, no domain-wide cap or geography restrictions.
+# _redirects and real files take precedence. Return an error for unknown
+# paths instead of Netlify's default 301 redirect back to the same URL.
 [[redirects]]
   from = "/*"
-  to = "/:splat"
+  to = "/404.html"
+  status = 404
   [redirects.rate_limit]
     window_limit = 600
     window_size = 60

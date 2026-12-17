@@ -1,0 +1,25 @@
+# Retired public links. Keep exact matches ahead of the fallback in netlify.toml.
+/help-faqs/                     /faq.html                                     301
+/blog/aircon.html               /catalogue.html?category=Air%20conditioning   301
+/blog/about.html                /about.html                                   301
+/solar-batteries/contact.html   /contact.html                                 301
+/solar-panels/aircon.html       /catalogue.html?category=Air%20conditioning   301
+/solar-panels/contact.html      /contact.html                                 301
+/blog/solar.html                /catalogue.html?category=Solar%20panels       301
+/solar-panels/solar.html        /catalogue.html?category=Solar%20panels       301
+/blog/heatpump.html             /catalogue.html?category=Hot%20water          301
+/blog/index.html                /blog.html                                    301
+/veu-rebate/battery.html        /catalogue.html?category=Batteries            301
+/veu-rebate/rebates.html        /rebates.html                                 301
+/hotwater/heatpump.html         /catalogue.html?category=Hot%20water          301
+/veu-rebate/solar.html          /catalogue.html?category=Solar%20panels       301
+/blog/rebates.html              /rebates.html                                 301
+/solar-batteries/heatpump.html  /catalogue.html?category=Hot%20water          301
+/veu-rebate/heatpump.html       /catalogue.html?category=Hot%20water          301
+/airconditioner/battery.html    /catalogue.html?category=Batteries            301
+/hotwater/about.html            /about.html                                   301
+/hotwater/index.html            /catalogue.html?category=Hot%20water          301
+/solar-panels/                  /catalogue.html?category=Solar%20panels       301
+/airconditioner/                /catalogue.html?category=Air%20conditioning   301
+/hotwater/                      /catalogue.html?category=Hot%20water          301
+/airconditioner/index.html      /catalogue.html?category=Air%20conditioning   301
