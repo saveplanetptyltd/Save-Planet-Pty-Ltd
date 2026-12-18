@@ -161,3 +161,91 @@ for loc in ET.parse(sitemap).iterfind('.//{'+ns+'}loc'):
 shutil.copyfile(ROOT / '404.html', OUT / '404.html')
 with (OUT / '_redirects').open('a') as redirects:
     redirects.write('\n'+(ROOT / 'legacy-redirects.txt').read_text())
+
+# Browser favicon: the existing Save Planet leaf-and-plug emblem, cropped
+# from assets/brand-image-01.webp and reduced to 48 x 48 with transparency.
+# Embedded PNG keeps this addition atomic and requires no new build dependency.
+import base64
+import struct
+favicon_png = base64.b64decode(
+    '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'
+    'NgNVPwAAAABJRU5ErkJggg=='
+)
+(OUT / 'favicon.png').write_bytes(favicon_png)
+# Standard ICO container with a PNG image for clients requesting /favicon.ico.
+(OUT / 'favicon.ico').write_bytes(
+    struct.pack('<HHHBBBBHHII', 0, 1, 1, 48, 48, 0, 0, 1, 32,
+                len(favicon_png), 22) + favicon_png
+)
+favicon_tag = '<link rel="icon" type="image/png" sizes="48x48" href="/favicon.png?v=1">'
+favicon_pages = 0
+for page in OUT.rglob('*.html'):
+    document = page.read_text()
+    if '</head>' not in document:
+        continue
+    # Remove previous icon declarations only, leaving other head metadata intact.
+    document = re.sub(r'<link\b(?=[^>]*\brel=["\'](?:shortcut )?icon["\'])[^>]*>\s*',
+                      '', document, flags=re.I)
+    page.write_text(document.replace('</head>', favicon_tag + '</head>', 1))
+    favicon_pages += 1
+assert favicon_pages > 0 and (OUT / 'favicon.ico').exists()
+print('Added branded browser icon to', favicon_pages, 'pages')
