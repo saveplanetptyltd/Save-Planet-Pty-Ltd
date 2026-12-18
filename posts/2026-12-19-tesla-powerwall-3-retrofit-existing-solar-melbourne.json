@@ -1,0 +1,104 @@
+{
+  "title": "Tesla Powerwall 3 retrofit in Melbourne: can you keep your solar inverter?",
+  "slug": "tesla-powerwall-3-retrofit-existing-solar-melbourne",
+  "description": "Adding Tesla Powerwall 3 to existing solar in Melbourne? Compare keeping or replacing your inverter, check outage backup, and know what to ask for in a retrofit quote.",
+  "category": "Batteries",
+  "date": "2026-12-19",
+  "keywords": [
+    "Tesla Powerwall 3 retrofit Melbourne",
+    "add Tesla Powerwall 3 to existing solar",
+    "Tesla Powerwall 3 installation Melbourne",
+    "Tesla Powerwall 3 installation quote",
+    "Tesla Powerwall 3 existing solar inverter",
+    "keep existing solar inverter with Powerwall",
+    "AC-coupled Tesla Powerwall 3",
+    "Tesla Powerwall 3 vs Powerwall 3P",
+    "Powerwall 3 retrofit three-phase home",
+    "Tesla Backup Gateway 2 quote",
+    "Powerwall solar charging during an outage",
+    "home battery installation Melton",
+    "Tesla Powerwall 3 usable capacity",
+    "Tesla Powerwall battery STC estimate",
+    "Powerwall 3 switchboard upgrade quote",
+    "battery retrofit network connection approval"
+  ],
+  "sections": [
+    {
+      "heading": "Start with the inverter you already have",
+      "paragraphs": [
+        "If the panels on your roof are working well, the first question in a Tesla Powerwall 3 retrofit is not how many batteries to buy. It is whether the quote keeps your current solar inverter and what that means when the grid goes down. Tesla supports integrating Powerwall with existing solar, but the exact inverter, supply phase, metering and backup layout determine what will work at your address.",
+        "For a Melbourne or Melton quote, send the make and model from the inverter’s visible label, the solar installation paperwork if you have it, and daylight export and overnight import figures from your retailer or monitoring app. Have the installer confirm your supply phase. A photo of the closed switchboard can help with a preliminary scope; do not remove any covers."
+      ]
+    },
+    {
+      "heading": "Option 1: Keep your solar inverter and add the Powerwall",
+      "paragraphs": [
+        "An AC-coupled Powerwall 3 retrofit can let a suitable existing solar inverter stay in place. It continues to convert the panels’ output for the house, while the battery is added as a separate device on the AC side. Ask how the proposed metering will measure both the existing solar output and the home’s consumption.",
+        "This is worth pricing if the inverter is still in good condition. The quote should say whether the existing solar equipment and monitoring stay as they are, which metering and gateway equipment is included, and what the installer will test after commissioning. Do not assume that keeping the old inverter means it will also run when the street loses power."
+      ]
+    },
+    {
+      "heading": "Option 2: Ask what changes if the existing inverter is replaced",
+      "paragraphs": [
+        "Powerwall 3 has an integrated solar inverter. If your installer proposes connecting the existing panels to it instead, ask why. An inverter that is nearing replacement may make this worth comparing, but the condition of the panels, the existing array configuration and the new equipment’s compatibility still need to be checked.",
+        "Ask for a written scope covering any disconnection or removal of the old inverter, any changes to the rooftop system, how monitoring will work and which warranties apply to retained equipment versus new work. Compare the total installed price against keeping the inverter, not just the battery price on each quote."
+      ]
+    },
+    {
+      "heading": "Check home battery backup separately from everyday operation",
+      "paragraphs": [
+        "Ask the installer to show what stays on during an outage and whether the existing rooftop solar can recharge the battery while the grid is down. For example, a quote may keep the fridge, lights and internet running, yet leave an existing three-phase solar inverter outside the backed-up circuits. That distinction matters more during a long outage than a generic promise of backup.",
+        "Tesla documents different designs for Powerwall 3 and Powerwall 3P. Do not read a Powerwall 3 quote as automatically offering three-phase backup. Ask for the exact model, the quoted gateway and metering, the backed-up circuits or phases, and any major loads excluded. Have the installer explain how the design will be tested at handover."
+      ]
+    },
+    {
+      "heading": "Compare the numbers using your imports and exports",
+      "paragraphs": [
+        "If one evening you import 5 kWh and exported 8 kWh during that day, the retrofit question is how much expensive grid electricity the battery could replace, not whether it can hold all 8 kWh. A single day is not a sizing basis: compare several weeks, include winter if you can, and allow for charging losses and the feed-in credits you would give up.",
+        "Use the Save Planet solar savings calculator to compare keeping your current solar as-is with adding storage, using your actual rates and the additional installed cost. For a separate battery STC estimate, the rebate calculator’s battery-only mode uses the installation date and confirmed capacity. Tesla lists the standard Powerwall 3 at 14 kWh total and 13.5 kWh usable; check the exact quoted configuration rather than reusing those figures for every model or setup.",
+        "The Clean Energy Regulator says an eligible battery can be connected to new or existing rooftop solar. Existing solar does not establish eligibility on its own. Ask the installer to show any federal STC estimate separately and distinguish rules in force from proposed changes. Do not deduct an estimated incentive again if the quote already includes it."
+      ]
+    },
+    {
+      "heading": "What should a Melbourne Tesla Powerwall 3 installation quote include?",
+      "paragraphs": [
+        "Ask for the exact battery and inverter model, what is kept or replaced, gateway and metering, site or switchboard work, backup scope, distributor application responsibilities, applicable import or export limits, and exclusions. CitiPower and Powercor publish connection guidance for their networks; the relevant process depends on the distributor at your address, not simply the suburb name.",
+        "If you are comparing two offers, request a one-line summary on each: existing solar retained or replaced; circuits backed up; solar charging during an outage confirmed or not; total installed price and incentive assumptions. That makes it much easier to compare quotes with different scopes."
+      ]
+    },
+    {
+      "heading": "Quick questions before booking an assessment",
+      "paragraphs": [
+        "Can I keep my existing panels and inverter? Potentially. Ask the installer to identify the exact inverter and confirm it can be retained in the proposed configuration, including any limits during an outage.",
+        "Do I need a switchboard upgrade? Not necessarily. Have the installer assess the board and include required work in writing, or explain which costs are still subject to a site visit.",
+        "Planning a Powerwall retrofit in Melbourne or Melton? Request an itemised quote from Save Planet and tell us which solar equipment you already have, which loads you need during an outage, and whether retaining the existing inverter is a priority."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Tesla Australia — combining Powerwall with existing solar",
+      "url": "https://www.tesla.com/en_AU/support/energy/powerwall/learn/combining-systems"
+    },
+    {
+      "label": "Tesla Australia — Powerwall 3 specifications",
+      "url": "https://energylibrary.tesla.com/docs/Public/EnergyStorage/Powerwall/3/InstallManual/BackupGateway/2/en-au/GUID-168E141F-1B5E-4582-8115-32C1E63E344A.html"
+    },
+    {
+      "label": "Tesla Australia — Powerwall 3 design considerations",
+      "url": "https://energylibrary.tesla.com/docs/Public/EnergyStorage/Powerwall/3/InstallManual/BackupGateway/2/en-au/GUID-F2A7C865-EA60-40AC-991B-2BD486173C3E.html"
+    },
+    {
+      "label": "Tesla Australia — Powerwall 3P overview",
+      "url": "https://www.tesla.com/en_au/support/energy/powerwall/learn/what-expect-powerwall-3p"
+    },
+    {
+      "label": "CitiPower and Powercor — home battery connections",
+      "url": "https://www.powercor.com.au/services/solar-and-other-technologies/home-batteries"
+    },
+    {
+      "label": "Clean Energy Regulator — solar batteries and certificate eligibility",
+      "url": "https://cer.gov.au/schemes/renewable-energy-target/small-scale-renewable-energy-scheme/small-scale-renewable-energy-systems/solar-batteries"
+    }
+  ]
+}
