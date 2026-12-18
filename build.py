@@ -69,6 +69,12 @@ mobile_script='<script src="assets/mobile-navigation.js" defer></script>'
 mobile_toggle=('<button type="button" class="sp-mobile-nav-toggle" aria-controls="navigation" '
                'aria-expanded="false"><span class="sp-menu-icon" aria-hidden="true">'
                '<i></i><i></i><i></i></span><span class="sp-menu-label">Menu</span></button>')
+# Remove only the old description in the shared footer. Articles use this
+# layout too, and the savings calculator inherits the rebate page footer.
+footer_description = (
+    '<p>Australian supplier and installer of solar, battery storage, air conditioning '
+    'and heat pump hot water for homes and businesses nationwide.</p>'
+)
 responsive_pages=0
 for file in OUT.glob('*.html'):
     original=file.read_text()
@@ -76,6 +82,8 @@ for file in OUT.glob('*.html'):
         continue
     if '</head>' not in original:
         raise ValueError('Missing HTML head: '+file.name)
+    before, opening, footer = original.partition('<footer')
+    original = before + opening + footer.replace(footer_description, '', 1)
     extras=mobile_style
     if 'id="navigation"' in original and '<a class="btn nav-quote"' in original:
         original=original.replace('<a class="btn nav-quote"',mobile_toggle+'<a class="btn nav-quote"',1)
