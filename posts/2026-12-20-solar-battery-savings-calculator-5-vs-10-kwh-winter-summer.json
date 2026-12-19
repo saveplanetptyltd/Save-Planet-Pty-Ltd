@@ -1,0 +1,81 @@
+{
+  "title": "Battery savings calculator: is 10 kWh worth it over 5 kWh?",
+  "slug": "solar-battery-savings-calculator-5-vs-10-kwh-winter-summer",
+  "description": "Compare 5 kWh and 10 kWh home batteries with a worked Melbourne solar savings example. See how winter exports and evening grid use change the value of a larger battery.",
+  "category": "Batteries",
+  "date": "2026-12-20",
+  "keywords": [
+    "battery savings calculator Australia",
+    "5 kWh vs 10 kWh home battery",
+    "solar battery payback calculator",
+    "home battery size calculator",
+    "home battery sizing Melbourne",
+    "Melton solar battery installation quote",
+    "battery for existing rooftop solar",
+    "winter solar battery savings",
+    "summer solar battery charging",
+    "usable battery capacity",
+    "battery round-trip efficiency",
+    "solar exports and evening grid imports",
+    "solar feed-in tariff",
+    "additional battery payback",
+    "Sigenergy SigenStor modular battery quote",
+    "battery-only STC estimate"
+  ],
+  "sections": [
+    {
+      "heading": "Size the extra storage from your exports and imports",
+      "paragraphs": [
+        "If you already have rooftop solar and are comparing a 5 kWh battery with a 10 kWh battery, the bigger unit only earns extra bill savings when there is enough surplus to charge it and enough later grid use to replace. Check both numbers before paying for more storage. A bigger battery might still make sense for backup or planned loads, but those are separate reasons.",
+        "For a Melbourne or Melton home, start with your retailer’s interval data if available. For a few representative weeks in winter and summer, total the electricity exported during solar hours and the electricity imported after solar output falls. Look at several days from each period rather than your single best solar day. A full year of interval data is better for a purchase decision."
+      ]
+    },
+    {
+      "heading": "A worked Melbourne example: the lower-surplus day",
+      "paragraphs": [
+        "Assume an existing 6.6 kW solar array, 20 kWh of daily electricity use, 55% used during solar hours, an import rate of 32 cents per kWh and a feed-in tariff of 5 cents per kWh. Compare batteries with 5 and 10 kWh of usable capacity at 90% round-trip efficiency. These are illustrative inputs, not a Melbourne tariff, a quote or a claim about a particular model.",
+        "On a lower-generation day with 16 kWh of solar output, 11 kWh is used directly, leaving 5 kWh to export and 9 kWh of usage after solar hours. Either battery can store energy from that 5 kWh surplus and return about 4.5 kWh after losses in this simple model. Avoided imports are worth $1.44, but the lost feed-in credit is 25 cents. Both sizes add about $1.19 in savings for that day."
+      ]
+    },
+    {
+      "heading": "The higher-surplus day: where 10 kWh starts to help",
+      "paragraphs": [
+        "Keep the same usage and tariffs, but increase solar output to 26 kWh, leaving 15 kWh available for export before the battery is added. The 5 kWh battery displaces about 5 kWh of grid imports, using about 5.56 kWh of surplus. Its net benefit is about $1.32 after the forgone feed-in credit. The 10 kWh battery displaces 9 kWh of grid imports, using 10 kWh of surplus. Its net benefit is $2.38. The extra storage is worth about $1.06 on that day, not the full $2.38.",
+        "For illustration, if half a year resembled each example day, the extra battery capacity would add roughly $193 a year. If the larger installed option cost $2,500 more, that would imply about 13 years of simple payback on the price difference. Neither assumption is a forecast. The example ignores changes in tariffs, seasonal demand, financing, degradation, power constraints and backup reserve."
+      ]
+    },
+    {
+      "heading": "Run both cases in the solar savings calculator",
+      "paragraphs": [
+        "Enter 6.6 kW of solar, 20 kWh of average daily use, 55% daytime use and the two example rates in the Save Planet solar savings calculator. Try a daily generation yield of about 2.42 kWh per installed kW for the lower-surplus day and 3.94 for the higher-surplus day. For each case, run 5 and then 10 kWh of usable storage with 90% efficiency.",
+        "Compare the Additional battery savings output, not the combined solar-plus-battery amount. Each calculator run annualises one representative day, so treat the two results as separate scenarios rather than adding them. If you already own the solar panels, compare the cost of adding each battery, not the historical cost of your panels. On a time-of-use plan, request interval-based modelling that prices the actual hours you import and export; the calculator uses flat rates."
+      ]
+    },
+    {
+      "heading": "Questions to ask before accepting a battery quote",
+      "paragraphs": [
+        "Does a modular battery let me start smaller? Some options, such as Sigenergy SigenStor, are designed around stackable modules. If you’re comparing a modular quote with a fixed-capacity option, ask which module and inverter combinations are supported at your property, whether a later visit would be needed and what it would cost. The 5 and 10 kWh examples above are not product specifications.",
+        "Does a larger battery get a larger discount? Don’t assume either quote qualifies or that the discount rises in direct proportion to capacity. Use the separate battery-only STC calculator to check an indicative federal certificate count using the proposed installation date and confirmed capacity, then check the current Clean Energy Regulator rules. Compare the net installed prices on the same basis, without subtracting an estimated incentive a second time.",
+        "For a tailored battery installation quote in Melbourne or Melton, share your recent import and export data, existing solar inverter model and preferred backup loads. Ask Save Planet for two comparable options, with usable capacity, seasonal assumptions, exclusions and the price difference shown in writing."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Australian Government Solar Consumer Guide: how solar and batteries reduce bills",
+      "url": "https://www.energy.gov.au/solar/financial-benefits-solar/how-solar-pays-itself-and-batteries-reduce-bills"
+    },
+    {
+      "label": "Australian Government Solar Consumer Guide: understanding seasonal electricity use",
+      "url": "https://www.energy.gov.au/solar/solar-system-design/size-your-solar-system"
+    },
+    {
+      "label": "Clean Energy Regulator: current federal solar battery rules",
+      "url": "https://cer.gov.au/schemes/renewable-energy-target/small-scale-renewable-energy-scheme/small-scale-renewable-energy-systems/solar-batteries"
+    },
+    {
+      "label": "Sigenergy Australia: SigenStor modular specifications",
+      "url": "https://www.sigenergy.com/au/products/sigenstor"
+    }
+  ]
+}
