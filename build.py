@@ -75,6 +75,15 @@ footer_description = (
     '<p>Australian supplier and installer of solar, battery storage, air conditioning '
     'and heat pump hot water for homes and businesses nationwide.</p>'
 )
+# Keep the Powerwall label separate from the existing NETCC badge.
+footer_powerwall = (
+    '<div class="footer-powerwall">'
+    '<span class="powerwall-status">Approved Retailer</span>'
+    '<strong>Tesla Powerwall</strong>'
+    '<span>Battery installation</span>'
+    '</div>'
+)
+footer_social = '<div class="footer-social">'
 responsive_pages=0
 for file in OUT.glob('*.html'):
     original=file.read_text()
@@ -83,6 +92,10 @@ for file in OUT.glob('*.html'):
     if '</head>' not in original:
         raise ValueError('Missing HTML head: '+file.name)
     before, opening, footer = original.partition('<footer')
+    if opening and 'class="footer-brand"' in footer:
+        if footer.count(footer_social) != 1:
+            raise ValueError('Check footer layout: '+file.name)
+        footer = footer.replace(footer_social, footer_powerwall + footer_social, 1)
     original = before + opening + footer.replace(footer_description, '', 1)
     extras=mobile_style
     if 'id="navigation"' in original and '<a class="btn nav-quote"' in original:
