@@ -62,7 +62,8 @@ if cards:
     tree.write(sitemap,encoding='utf-8',xml_declaration=True)
 # Responsive enhancement stays separate from the preserved website archive. It
 # applies to all current pages and each newly generated daily blog article.
-for filename in ('mobile-responsive.css', 'mobile-navigation.js'):
+# Logo source: https://www.tesla.com/themes/custom/tesla_frontend/assets/favicons/favicon-196x196.png
+for filename in ('mobile-responsive.css', 'mobile-navigation.js', 'tesla-logo.png'):
     shutil.copyfile(ROOT/filename, OUT/'assets'/filename)
 mobile_style='<link rel="stylesheet" href="assets/mobile-responsive.css">'
 mobile_script='<script src="assets/mobile-navigation.js" defer></script>'
@@ -78,6 +79,7 @@ footer_description = (
 # Keep the Powerwall label separate from the existing NETCC badge.
 footer_powerwall = (
     '<div class="footer-powerwall">'
+    '<img src="assets/tesla-logo.png" width="46" height="46" alt="">'
     '<span class="powerwall-status">Approved Retailer</span>'
     '<strong>Tesla Powerwall</strong>'
     '<span>Battery installation</span>'
