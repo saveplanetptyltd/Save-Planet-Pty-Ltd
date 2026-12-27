@@ -1,18 +1,18 @@
 /* Shared footer on desktop and mobile. */
+.site-footer .footer-badges{
+  display:flex;align-items:center;gap:18px;margin:12px 0 18px
+}
+.site-footer .footer-badges .footer-netcc{flex:none;margin:0}
 .site-footer .footer-powerwall{
-  display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;
-  width:fit-content;max-width:100%;margin:12px 0 16px;
-  padding:9px 14px;border:1px solid #507364;border-radius:8px;
-  background:#11392b;color:#daede3;font-size:13px;line-height:1.35
+  display:grid;justify-items:center;gap:2px;text-align:center;
+  color:#daede3;font-size:11px;line-height:1.25
 }
 .site-footer .footer-brand .footer-powerwall img{
-  grid-column:1;grid-row:1 / span 3;align-self:center;display:block;
-  box-sizing:border-box;width:46px;height:46px;padding:8px;
-  background:#fff;border-radius:6px;object-fit:contain
+  width:36px;height:36px;margin:0 0 3px;object-fit:contain
 }
-.footer-powerwall strong{color:#fff;font-size:16px}
+.footer-powerwall strong{color:#fff;font-size:14px}
 .footer-powerwall .powerwall-status{
-  color:#b8e88b;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase
+  color:#fff;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase
 }
 
 /* Save Planet — phone and tablet layout. Loaded after page-specific styles. */
@@ -311,3 +311,25 @@
 .quote-popup-page #enquiry.contact-layout>.wrap.split{width:100%;max-width:none;padding-inline:0;margin-inline:0}
 .quote-popup .quote-popup-header,.quote-popup .quote-popup-link{padding-inline:clamp(14px,3.3vw,24px)}
 .quote-popup .quote-popup-link{font-size:14px}
+
+/* Both slides share a grid cell so the next section stays still. */
+.netcc-highlight{position:relative;padding-bottom:34px}
+.seller-track{display:grid;overflow:hidden}
+.seller-slide{grid-area:1/1;align-self:center;min-width:0;transition:transform .35s ease,opacity .3s ease}
+.seller-slide[inert]{transform:translateX(12%);opacity:0;pointer-events:none}
+.seller-slide:first-child[inert]{transform:translateX(-12%)}
+.seller-slide .wrap>div{max-width:470px}
+.seller-slide:last-child img{box-sizing:border-box;padding:10px}
+.seller-controls:not([hidden]){
+  position:absolute;left:50%;bottom:1px;transform:translateX(-50%);display:flex
+}
+.seller-controls button{
+  border:0;background:none;color:#174639;width:32px;height:32px;
+  padding:0;display:grid;place-items:center;cursor:pointer;font:700 13px sans-serif
+}
+.seller-controls [data-slide]::before{
+  content:"";width:8px;height:8px;border-radius:8px;background:#79968a
+}
+.seller-controls [aria-pressed="true"]::before{background:#15583e;width:19px}
+
+@media (prefers-reduced-motion:reduce){.seller-slide{transition:none}}

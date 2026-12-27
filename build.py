@@ -63,7 +63,7 @@ if cards:
 # Responsive enhancement stays separate from the preserved website archive. It
 # applies to all current pages and each newly generated daily blog article.
 # Logo source: https://www.tesla.com/themes/custom/tesla_frontend/assets/favicons/favicon-196x196.png
-for filename in ('mobile-responsive.css', 'mobile-navigation.js', 'tesla-logo.png'):
+for filename in ('mobile-responsive.css', 'mobile-navigation.js', 'tesla-logo.png', 'seller-slider.js'):
     shutil.copyfile(ROOT/filename, OUT/'assets'/filename)
 mobile_style='<link rel="stylesheet" href="assets/mobile-responsive.css">'
 mobile_script='<script src="assets/mobile-navigation.js" defer></script>'
@@ -76,7 +76,9 @@ footer_description = (
     '<p>Australian supplier and installer of solar, battery storage, air conditioning '
     'and heat pump hot water for homes and businesses nationwide.</p>'
 )
-# Keep the Powerwall label separate from the existing NETCC badge.
+# Keep the two marks together without extending the NETCC link.
+footer_netcc = '<a class="footer-netcc"'
+
 footer_powerwall = (
     '<div class="footer-powerwall">'
     '<img src="assets/tesla-logo.png" width="46" height="46" alt="">'
@@ -86,6 +88,27 @@ footer_powerwall = (
     '</div>'
 )
 footer_social = '<div class="footer-social">'
+def seller_slider(html):
+    before, marker, content = html.partition('<section class="netcc-highlight">')
+    original, end, after = content.partition('</section>')
+    if not marker or not end or 'footer-netcc' in original or 'netcc-approved-seller' not in original:
+        raise ValueError('Check homepage seller banner')
+    return before + (
+        '<section class="netcc-highlight" aria-label="Seller information" aria-roledescription="carousel">'
+        '<div class="seller-track"><div class="seller-slide">' + original + '</div>'
+        '<div class="seller-slide" inert><div class="wrap">'
+        '<img src="assets/tesla-logo.png" alt=""><div>'
+        '<h2>Tesla Powerwall Approved Retailer</h2>'
+        '<p>Save Planet supplies and installs Tesla Powerwall home batteries.</p>'
+        '<a href="blog-tesla-powerwall-3-what-to-ask-when-comparing-home-batteries.html">Explore Tesla Powerwall 3</a>'
+        '</div></div></div></div>'
+        '<div class="seller-controls" hidden>'
+        '<button type="button" aria-label="Pause slides">Ⅱ</button>'
+        '<button type="button" data-slide="0" aria-label="Show NETCC"></button>'
+        '<button type="button" data-slide="1" aria-label="Show Tesla Powerwall"></button>'
+        '</div></section><script src="assets/seller-slider.js" defer></script>'
+    ) + after
+
 responsive_pages=0
 for file in OUT.glob('*.html'):
     original=file.read_text()
@@ -95,10 +118,13 @@ for file in OUT.glob('*.html'):
         raise ValueError('Missing HTML head: '+file.name)
     before, opening, footer = original.partition('<footer')
     if opening and 'class="footer-brand"' in footer:
-        if footer.count(footer_social) != 1:
+        if footer.count(footer_social) != 1 or footer.count(footer_netcc) != 1:
             raise ValueError('Check footer layout: '+file.name)
-        footer = footer.replace(footer_social, footer_powerwall + footer_social, 1)
+        footer = footer.replace(footer_netcc, '<div class="footer-badges">' + footer_netcc, 1)
+        footer = footer.replace(footer_social, footer_powerwall + '</div>' + footer_social, 1)
     original = before + opening + footer.replace(footer_description, '', 1)
+    if file.name=="index.html":
+        original=seller_slider(original)
     extras=mobile_style
     if 'id="navigation"' in original and '<a class="btn nav-quote"' in original:
         original=original.replace('<a class="btn nav-quote"',mobile_toggle+'<a class="btn nav-quote"',1)
